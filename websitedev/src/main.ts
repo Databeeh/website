@@ -1,6 +1,13 @@
 import './style.css'
+import { renderAuthPage } from './auth'
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
+const app = document.querySelector<HTMLDivElement>('#app')!
+const authMode = new URLSearchParams(window.location.search).get('auth')
+
+if (authMode === 'signin' || authMode === 'signup') {
+  renderAuthPage(app, authMode)
+} else {
+  app.innerHTML = `
   <header class="site-header">
     <a class="wordmark" href="#" aria-label="Orbit home">
       <span class="wordmark-icon" aria-hidden="true">✳</span> ORBIT
@@ -8,6 +15,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <nav aria-label="Main navigation">
       <a href="#explorer">The explorer</a>
       <a href="#field-notes">Field notes</a>
+      <a href="?auth=signin">Sign in</a>
+      <a href="?auth=signup">Create account</a>
     </nav>
     <a class="header-cta" href="#explorer">Start exploring <span aria-hidden="true">↗</span></a>
   </header>
@@ -166,3 +175,4 @@ tabs.forEach((tab) => {
     tabs[nextIndex].click()
   })
 })
+}
